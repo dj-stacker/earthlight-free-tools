@@ -1,0 +1,11 @@
+{
+  "name": "Photo Privacy",
+  "slug": "photo-privacy",
+  "version": "1.0.0",
+  "entry": "photo_privacy.py",
+  "gui": false,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": ["Pillow"],
+  "external": ["ffmpeg (optional, video and audio)", "ffprobe (optional, video and audio)", "exiftool (optional, HEIC/HEIF/AVIF outside macOS or with --keep-heic)", "sips (built into macOS, HEIC to JPEG)"],
+  "notes": "Command-line tool. JPEG, PNG, WebP, GIF and TIFF work everywhere with Pillow alone. HEIC/HEIF/AVIF need macOS sips or exiftool; video and audio need ffmpeg and ffprobe on PATH (also looks in /opt/homebrew/bin, /usr/local/bin, /usr/bin). No network use."
+}

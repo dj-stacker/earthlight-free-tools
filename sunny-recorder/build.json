@@ -1,0 +1,11 @@
+{
+  "name": "Sunny Recorder",
+  "slug": "sunny-recorder",
+  "version": "1.0.0",
+  "entry": "sunny_recorder.py",
+  "gui": true,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": ["PySide6", "sounddevice", "soundfile", "numpy"],
+  "external": [],
+  "notes": "Needs microphone access. On macOS the app bundle must include NSMicrophoneUsageDescription in Info.plist or macOS will silently deliver silence. Apple Lossless export uses macOS afconvert (built in) and is disabled elsewhere. sounddevice and soundfile wheels bundle PortAudio and libsndfile on macOS and Windows; on Linux the build machine needs libportaudio2 and libsndfile1 (1.1.0+ for MP3). Translucent frameless window is tuned for macOS; --solid is the safe fallback on Linux."
+}

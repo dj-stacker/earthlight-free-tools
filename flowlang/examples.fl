@@ -1,0 +1,184 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# FlowLang 0.1.0: Example Scripts
+# Free software from EarthLight (earthlight.ca). MIT licence.
+# Run with: python3 flowlang.py examples.fl
+# ─────────────────────────────────────────────────────────────────────────────
+
+config:
+    ai_model = "claude-sonnet-4-6"
+    temperature = 0.2
+    confidence_threshold = 0.85
+
+# ── 1. Hello World ───────────────────────────────────────────────────────────
+
+flow hello_world:
+    step: print greeting
+    do:
+        emit("Hello, FlowLang!")
+
+# ── 2. Define / reusable function ────────────────────────────────────────────
+
+define add(a, b):
+    return a + b
+
+define greet_user(name):
+    msg = "Welcome, " + name + "."
+    emit(msg)
+    return msg
+
+flow use_functions:
+    step: call user-defined functions
+    do:
+        total = add(40, 2)
+        emit(total)
+        g = greet_user("Alice")
+
+# ── 3. Conditionals ──────────────────────────────────────────────────────────
+
+flow grade_score:
+    step: assign grade from score
+    do:
+        score = 87
+        if score >= 90:
+            emit("A")
+        else:
+            if score >= 80:
+                emit("B")
+            else:
+                emit("C or below")
+
+# ── 4. Loop over list ────────────────────────────────────────────────────────
+
+flow process_names:
+    step: greet each person
+    do:
+        names = ["Alice", "Bob", "Carol"]
+        loop name in names:
+            msg = "Hi, " + name
+            emit(msg)
+
+# ── 5. Sort and filter ───────────────────────────────────────────────────────
+
+flow rank_scores:
+    step: sort scores and keep the lowest three
+    do:
+        scores = [72, 91, 58, 84, 99, 66]
+        lowest = sort(scores, limit=3)
+        emit(lowest)
+
+# ── 6. AI classification ─────────────────────────────────────────────────────
+
+flow classify_document:
+    step: label incoming document
+    expect: str
+    do:
+        text = "The board approved the merger subject to regulatory review."
+        label = classify(text, options=["legal", "financial", "hr", "technical"])
+        if label == "legal":
+            emit("Route to legal team")
+        else:
+            emit("Route to ops: " + label)
+
+# ── 7. AI summarization with fallback ────────────────────────────────────────
+
+flow summarize_report:
+    step: condense long text
+    expect: str
+    do:
+        content = "Quarterly revenue grew 18% year-over-year, driven by strong performance in cloud services and enterprise software. Operating margins expanded by 220 basis points despite increased R and D investment."
+        summary = summarize(content, max_words=20)
+        emit(summary)
+    fallback:
+        emit("Summary unavailable: check AI adapter config")
+
+# ── 8. AI extraction ─────────────────────────────────────────────────────────
+
+flow extract_contract_fields:
+    step: pull key fields from contract text
+    expect: json
+    do:
+        contract = "This agreement is entered into between Acme Corp and Globex LLC on January 15, 2026, for a total consideration of 250000 USD."
+        fields = extract(contract, fields=["party_a", "party_b", "date", "amount"])
+        emit(fields)
+
+# ── 9. NER pipeline ──────────────────────────────────────────────────────────
+
+flow named_entity_pipeline:
+    step: run named entity recognition
+    do:
+        text = "Jane Doe visited Berlin last Tuesday to meet John Smith."
+        entities = ner(text)
+        emit(entities)
+
+# ── 10. Parallel AI analysis ─────────────────────────────────────────────────
+
+flow analyze_document:
+    step: load source
+    do:
+        doc = "The defendant hereby agrees to cease all infringing activities and pay damages of 500000 USD within 30 days of this ruling."
+
+    parallel:
+        step: summarize for exec
+        do:
+            brief = summarize(doc, max_words=15)
+            emit(brief)
+
+        step: classify risk level
+        do:
+            risk = classify(doc, options=["high_risk", "medium_risk", "low_risk"])
+            emit(risk)
+
+        step: extract monetary amounts
+        do:
+            money = extract(doc, fields=["amount", "deadline"])
+            emit(money)
+
+    step: assemble final report
+    do:
+        emit("Analysis complete")
+
+# ── 11. Loop + AI transform ──────────────────────────────────────────────────
+
+flow batch_translate:
+    step: translate phrases to Spanish
+    do:
+        phrases = ["Good morning", "Thank you", "See you later"]
+        loop phrase in phrases:
+            translated = translate(phrase, target="es")
+            emit(translated)
+
+# ── 12. Bubble sort (pure CS) ────────────────────────────────────────────────
+
+define bubble_sort(items):
+    n = len(items)
+    loop i in range(n):
+        loop j in range(n - i - 1):
+            if items[j] > items[j + 1]:
+                swap(items, j, j + 1)
+    return items
+
+flow sort_algorithm_demo:
+    step: sort numbers using bubble sort
+    do:
+        data = [64, 25, 12, 22, 11]
+        result = bubble_sort(data)
+        emit(result)
+
+# ── 13. Assert / validation ──────────────────────────────────────────────────
+
+flow validate_input:
+    step: assert data is non-empty
+    do:
+        items = ["a", "b", "c"]
+        assert len(items) > 0, "Input list must not be empty"
+        emit("Validation passed")
+
+# ── 14. String operations ────────────────────────────────────────────────────
+
+flow build_message:
+    step: construct dynamic string
+    do:
+        name = "FlowLang"
+        version = "0.1"
+        msg = "Running " + name + " version " + version
+        emit(msg)

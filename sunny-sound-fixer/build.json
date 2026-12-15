@@ -1,0 +1,11 @@
+{
+  "name": "Sunny Sound Fixer",
+  "slug": "sunny-sound-fixer",
+  "version": "1.0.0",
+  "entry": "sunny_sound_fixer.py",
+  "gui": true,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": ["PySide6", "sounddevice", "soundfile", "numpy", "scipy"],
+  "external": [],
+  "notes": "Fully cross-platform. Optional on macOS: built-in afconvert for Apple Lossless output and M4A/AAC input (guarded by shutil.which, disabled elsewhere). Linux playback needs the PortAudio system library (libportaudio2); without it the app still fixes and saves. Optional pip package deepfilternet-rs (AI noise removal) is NOT bundled; the frozen app hides its install button and uses the built-in cleaner. For PyInstaller, sounddevice and soundfile wheels carry their native libraries (_sounddevice_data, _soundfile_data); collect them. Settings stored via QSettings under 'SunnyRecorder/SoundFixer'."
+}

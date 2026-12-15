@@ -1,0 +1,11 @@
+{
+  "name": "Open OCR",
+  "slug": "open-ocr",
+  "version": "2.0.0",
+  "entry": "open_ocr.py",
+  "gui": true,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": ["Pillow>=11.1", "pytesseract", "pypdfium2", "reportlab", "pyttsx3", "pillow-heif"],
+  "external": ["tesseract"],
+  "notes": "Tkinter GUI; --read FILE... runs without a window. Tesseract is not bundled: the app finds it on PATH or in the usual Homebrew, /usr/bin and C:\\Program Files\\Tesseract-OCR locations and shows install help if missing. pyttsx3 is used only on Windows and Linux (macOS uses the built-in say and afconvert), so it can be left out of the macOS build. pillow-heif is optional (HEIC photos). Uses ImageMath.lambda_eval, so Pillow 11.1 or newer is required. Network use: only the user-chosen language download from github.com/tesseract-ocr/tessdata_fast, plus local Ollama at 127.0.0.1:11434."
+}

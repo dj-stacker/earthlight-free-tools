@@ -1,0 +1,11 @@
+{
+  "name": "Browser Tabs",
+  "slug": "browser-tabs",
+  "version": "1.0.0",
+  "entry": "browser_tabs.py",
+  "gui": false,
+  "platforms": ["macos"],
+  "pip": [],
+  "external": ["osascript (built into macOS)"],
+  "notes": "macOS only: it controls browsers with osascript and JavaScript for Automation. Standard library only. It runs a local web server on 127.0.0.1:8765 and opens its page in the default browser; it has no window of its own, so it is built as a console app (closing the Terminal window stops it). Pass --at-login when started at login to open start pages. Packaged, macOS will ask for Automation permission for the app itself rather than for Terminal. The page text and the 403 message mention Browser_Tabs.command, which only fits the script download."
+}

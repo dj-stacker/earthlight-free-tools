@@ -1,0 +1,56 @@
+# Builds every EarthLight free program for macOS, Windows and Linux, and publishes them as one GitHub release.
+# Start it by pushing a tag such as 2026.12.14 (or by hand from the Actions tab). EarthLight's Downloads page then
+# fetches the release, keeps verified copies, and seals each file so it can be checked at earthlight.ca/verify/.
+name: build
+on:
+  push:
+    tags: ["20*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, windows-2022, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Linux libraries for sound and Qt
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 python3-tk
+      - name: PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+      - name: Build every program this system can run
+        shell: bash
+        run: |
+          for d in */; do
+            [ -f "$d/build.json" ] && python build.py "${d%/}"
+          done
+          mv release/SHA256SUMS.txt "release/SHA256SUMS-${{ runner.os }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.os }}
+          path: release/*
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: One checksum list
+        run: cat release/SHA256SUMS-*.txt > release/SHA256SUMS.txt && rm release/SHA256SUMS-*.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          name: EarthLight free programs ${{ github.ref_name }}
+          body: |
+            Free programs from EarthLight (https://earthlight.ca), by Earthlight Media Productions. MIT licence.
+            Each file's SHA-256 is in SHA256SUMS.txt. You can also check any file you downloaded at https://earthlight.ca/verify/

@@ -1,0 +1,11 @@
+{
+  "name": "Keyless Till",
+  "slug": "keyless-till",
+  "version": "2.0",
+  "entry": "keyless_till.py",
+  "gui": false,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": [],
+  "external": [],
+  "notes": "Console program that runs a local web server (admin on 127.0.0.1:8088, checkout on 8089); the user opens the admin page in a browser. Standard library only. Package as a console app (no windowed/noconsole mode) so Ctrl+C and the startup messages work. --install-service is macOS-only (LaunchAgent) and handles frozen builds. Needs internet to reach the block explorer at run time. Offline self-test: --selftest (no network). --test starts a throwaway webhook server on 127.0.0.1 only."
+}

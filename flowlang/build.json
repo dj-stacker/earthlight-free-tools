@@ -1,0 +1,11 @@
+{
+  "name": "FlowLang",
+  "slug": "flowlang",
+  "version": "0.1.0",
+  "entry": "flowlang.py",
+  "gui": false,
+  "platforms": ["macos", "windows", "linux"],
+  "pip": [],
+  "external": [],
+  "notes": "Command-line interpreter, standard library only. Package as a console program (not a windowed .app); with no arguments it runs the built-in demo and exits. Ship examples.fl alongside the binary. No network use except the http_get command when a user's script calls it."
+}
